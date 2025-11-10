@@ -1,15 +1,19 @@
 from pathlib import Path
 import os
+from dotenv import load_dotenv, find_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+dotenv_path = find_dotenv(str(BASE_DIR / ".env"), usecwd=True)
+if dotenv_path:
+    load_dotenv(dotenv_path, override=True, encoding="utf-8-sig")  # <- add encoding
+else:
+    print("WARNING: .env not found at", BASE_DIR / ".env")
 # ---------- security/dev ----------
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-key-do-not-use-in-prod")
-DEBUG = os.getenv("DJANGO_DEBUG", "True") == "True"
-ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]   # <- add this line for your dev assets
-STATIC_ROOT = BASE_DIR / "staticfiles"   
+DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")]
+
 
 # ---------- apps ----------
 INSTALLED_APPS = [
@@ -78,7 +82,8 @@ USE_TZ = True
 
 # ---------- static ----------
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [BASE_DIR / "static"]   # <- add this line for your dev assets
+STATIC_ROOT = BASE_DIR / "staticfiles"   
 WHITENOISE_AUTOREFRESH = True if DEBUG else False
 
 # ---------- auth redirects ----------

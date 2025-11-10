@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{t.ref_no}} · Helpdesk{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Ticket {{t.ref_no}}</h2>
+    <div class="kv">
+      <div>Department</div><div>{{t.department}}</div>
+      <div>System Type</div><div>{{t.system_type}}</div>
+      <div>Priority</div><div>{{t.priority}}</div>
+      <div>Status</div><div><span class="badge">{{t.status}}</span></div>
+      <div>Resolved</div><div>{{t.resolved|yesno:"Yes,No"}}</div>
+      <div>Requested By</div><div>{{t.requester}}</div>
+      <div>Filed On</div><div>{{t.date_filed|date:"Y-m-d"}}</div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3 style="margin-top:0;">Issue</h3>
+      <p>{{t.issue|linebreaksbr}}</p>
+      {% if t.proposed_solution %}<h3>Proposed Solution</h3><p>{{t.proposed_solution|linebreaksbr}}</p>{% endif %}
+      {% if t.action_taken %}<h3>Action Taken</h3><p>{{t.action_taken|linebreaksbr}}</p>{% endif %}
+      {% if t.est_budget %}<h3>Est. Budget</h3><p>{{t.est_budget}}</p>{% endif %}
+    </div>
+    <p style="margin-top:12px;"><a href="{% url 'ticket_list' %}">&larr; Back to list</a></p>
+  </div>
+{% endblock %}

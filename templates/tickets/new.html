@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}New Ticket · Helpdesk{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>New Ticket</h2>
+    <form method="post">{% csrf_token %}
+      <div class="form-grid">
+        <div>
+          <label>Department</label>
+          <input name="department" required>
+        </div>
+        <div>
+          <label>Priority</label>
+          <select name="priority">
+            <option>P1</option><option>P2</option><option selected>P3</option><option>P4</option>
+          </select>
+        </div>
+        <div>
+          <label>System Type</label>
+          <select name="system_type" required>
+            <option value="LAPTOP_DESKTOP">Laptop/Desktop</option>
+            <option value="PRINTER_SCANNER">Printer/Scanner</option>
+            <option value="SOFTWARE">Software Related</option>
+            <option value="OTHER">Others</option>
+          </select>
+        </div>
+        <div>
+          <label>Est. Budget</label>
+          <input name="est_budget" placeholder="SR 1,999">
+        </div>
+        <div class="full">
+          <label>Issue</label>
+          <textarea name="issue" required></textarea>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button type="submit">Create Ticket</button>
+        <a href="{% url 'ticket_list' %}" class="btn" style="text-decoration:none; margin-left:8px;">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

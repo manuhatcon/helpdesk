@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Helpdesk{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/static/favicon.ico">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <!-- replace with your logo if you have one -->
+      <div class="logo">IT</div>
+      <div>
+        <h1>HATCON Helpdesk</h1>
+        <p class="sub">IT Services Request</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="{% url 'ticket_list' %}">Tickets</a>
+      <a href="{% url 'ticket_new' %}" class="btn">+ New</a>
+      <a href="/admin/">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; {{ now|date:"Y" }} HATCON Co. Ltd.</small>
+  </footer>
+</body>
+</html>
